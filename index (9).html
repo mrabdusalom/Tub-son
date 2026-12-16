@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tub sonni aniqlash</title>
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #eef2f7; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+.card { background: #fff; width: 100%; max-width: 440px; padding: 28px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+h1 { font-size: 22px; margin-bottom: 18px; color: #1e293b; text-align: center; }
+label { display: block; font-size: 14px; color: #475569; margin: 12px 0 6px; }
+input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+input:focus, select:focus { outline: none; border-color: #2563eb; }
+button { width: 100%; margin-top: 18px; padding: 12px; background: #2563eb; color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+#natija { margin-top: 18px; padding: 14px; background: #f1f5f9; border-radius: 8px; color: #0f172a; min-height: 48px; line-height: 1.6; }
+.xato { color: #dc2626; font-weight: 600; }
+.ok { color: #16a34a; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 6px 4px; border-bottom: 1px solid #e2e8f0; }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tub sonni aniqlash</h1>
+    <label for="son">Butun son kiriting</label>
+    <input type="number" id="son" placeholder="Masalan: 29">
+    <button id="tekshir">Tekshirish</button>
+    <div id="natija"></div>
+  </div>
+  <script>
+function tubmi(n) {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}
+
+document.getElementById("tekshir").addEventListener("click", function () {
+  const qiymat = document.getElementById("son").value;
+  const natija = document.getElementById("natija");
+  const n = Number(qiymat);
+
+  if (qiymat === "" || !Number.isInteger(n)) {
+    natija.innerHTML = '<span class="xato">Butun son kiriting!</span>';
+    return;
+  }
+
+  if (tubmi(n)) {
+    natija.innerHTML = "<b class='ok'>" + n + " — tub son ✅</b>";
+  } else {
+    natija.innerHTML = "<b class='xato'>" + n + " — tub son emas ❌</b>";
+  }
+});
+
+  </script>
+</body>
+</html>
